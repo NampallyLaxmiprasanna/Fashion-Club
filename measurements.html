@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Body Shape Detector</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background-color: #f2f2f2;
+    }
+
+    .container {
+      max-width: 400px;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+    }
+
+    input {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      margin-bottom: 10px;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      font-size: 16px;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+
+    .result {
+      text-align: center;
+      margin-top: 20px;
+      font-weight: bold;
+    }
+
+    img {
+      width: 150px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Body Shape Detector</h2>
+  
+  <label>Shoulder Width (inches)</label>
+  <input type="number" id="shoulder" placeholder="e.g., 16.5">
+
+  <label>Waist Size (inches)</label>
+  <input type="number" id="waist" placeholder="e.g., 26">
+
+  <label>Hip Size (inches)</label>
+  <input type="number" id="hip" placeholder="e.g., 36">
+
+  <button onclick="analyze()">Check Body Shape</button>
+
+  <div class="result" id="result"></div>
+</div>
+
+<script>
+  function analyze() {
+    let shoulder = parseFloat(document.getElementById("shoulder").value);
+    let waist = parseFloat(document.getElementById("waist").value);
+    let hip = parseFloat(document.getElementById("hip").value);
+    const result = document.getElementById("result");
+
+    if (isNaN(shoulder) || isNaN(waist) || isNaN(hip)) {
+      result.innerHTML = "Please fill in all fields.";
+      return;
+    }
+
+    let shape = "", image = "";
+
+    if (shoulder === hip && waist < shoulder) {
+      shape = "Hourglass";
+      image = "img/hourglass.png";
+    } else if (shoulder > hip) {
+      shape = "Inverted Triangle";
+      image = "img/inverted-triangle.png";
+    } else if (hip > shoulder && waist < hip) {
+      shape = "Pear";
+      image = "img/pear.png";
+    } else if (shoulder < hip && waist >= shoulder) {
+      shape = "Apple";
+      image = "img/apple.png";
+    } else {
+      shape = "Rectangle";
+      image = "img/rectangle.png";
+    }
+
+    result.innerHTML = `
+      Your body shape is: <span style="color:green">${shape}</span><br>
+      <img src="${image}" alt="${shape}">
+    `;
+  }
+</script>
+
+</body>
+</html>

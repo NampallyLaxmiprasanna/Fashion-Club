@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Face Scanning</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .face-scan {
+      padding: 30px;
+      background-color: #f0f0ff;
+      text-align: center;
+      font-family: sans-serif;
+    }
+    .face-scan video {
+      border: 2px solid #999;
+      border-radius: 10px;
+      margin-top: 10px;
+    }
+    .face-scan button {
+      padding: 10px 20px;
+      background-color: #cc44ff;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      margin-top: 15px;
+    }
+    .face-scan p {
+      font-size: 20px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <section class="face-scan">
+    <h1>Face Scanner for Skin Tone Detection</h1>
+    <video id="video" width="320" height="240" autoplay></video><br />
+    <button onclick="captureAndDetectSkinTone()">Capture & Detect Skin Tone</button>
+    <canvas id="canvas" width="320" height="240" style="display:none;"></canvas>
+    <p id="skinToneResult"></p>
+  </section>
+  </body>
+  </html>
